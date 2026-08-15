@@ -1,0 +1,28 @@
+{
+  "$comment": "MCP tool definitions for a Sovereign Query node. An MCP server exposes these tools; the agent (Claude, etc.) calls them. The tool RESULTS (rows/sources) are the answer to the user — a server SHOULD NOT feed rows back into the model unless the operator opts in. See ../SPEC.md §7.",
+  "sqc": "0.1",
+  "tools": [
+    {
+      "name": "describe_data",
+      "description": "Return the SHAPE of the data available to query — collection and field names only, never any records. Call this first to learn what you can ask about.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    },
+    {
+      "name": "query_data",
+      "description": "Run a structured query over the data and return a cited answer. You write the query from the shape; the node holds the data and answers it. You never receive the underlying records unless the operator has enabled it.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["find"],
+        "additionalProperties": false,
+        "properties": {
+          "op": { "enum": ["ask", "count", "prove", "history"], "default": "ask" },
+          "find": { "type": "string", "description": "Collection to query (from describe_data)." },
+          "filter": { "type": ["object", "null"], "description": "A filter expression or null. See SPEC §4." },
+          "rank": { "type": ["object", "null"], "description": "{\"by\": field, \"dir\": \"asc\"|\"desc\"} or null." },
+          "return": { "description": "An integer, or \"all\".", "default": "all" },
+          "as_of": { "type": ["string", "null"], "description": "ISO-8601 timestamp to answer as-of, or null." }
+        }
+      }
+    }
+  ]
+}

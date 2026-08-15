@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://validiti.com/sqc/0.1/shape.schema.json",
+  "title": "SQC Shape",
+  "description": "Describes the collections and fields a node exposes. Field names and types only — never records.",
+  "type": "object",
+  "required": ["sqc", "collections"],
+  "properties": {
+    "sqc": { "const": "0.1" },
+    "node": { "type": "string", "description": "Optional human label for the node." },
+    "ops": {
+      "type": "array",
+      "items": { "enum": ["ask", "count", "prove", "history", "restore"] },
+      "description": "Ability verbs this node supports."
+    },
+    "collections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["fields"],
+        "properties": {
+          "description": { "type": "string" },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                { "enum": ["string", "number", "date", "bool", "text"] },
+                {
+                  "type": "object",
+                  "required": ["type"],
+                  "properties": {
+                    "type": { "enum": ["string", "number", "date", "bool", "text"] },
+                    "enum": { "type": "array" },
+                    "unit": { "type": "string" },
+                    "description": { "type": "string" }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

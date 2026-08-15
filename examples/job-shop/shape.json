@@ -1,0 +1,39 @@
+{
+  "sqc": "0.1",
+  "node": "Meridian Precision — demo",
+  "ops": ["ask", "count", "prove", "history"],
+  "collections": {
+    "suppliers": {
+      "description": "Outside processors and vendors, with gross margin they run at.",
+      "fields": {
+        "name": "string",
+        "gross_margin_pct": { "type": "number", "unit": "percent" },
+        "jobs": "number"
+      }
+    },
+    "customers": {
+      "description": "Accounts, with gross margin booked.",
+      "fields": {
+        "name": "string",
+        "gross_margin_pct": { "type": "number", "unit": "percent" },
+        "jobs": "number"
+      }
+    },
+    "contracts": {
+      "fields": {
+        "name": "string",
+        "renews_on": "date",
+        "annual_value": { "type": "number", "unit": "usd" },
+        "renewal_clause": "string"
+      }
+    },
+    "documents": {
+      "description": "Procedures, work instructions, certificates — full text.",
+      "fields": {
+        "id": "string",
+        "section": "string",
+        "text": "text"
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://validiti.com/sqc/0.1/query.schema.json",
+  "title": "SQC Query",
+  "description": "The single structured object a model writes from a question + the Shape. This is the ONLY thing the model produces.",
+  "type": "object",
+  "required": ["find"],
+  "additionalProperties": false,
+  "properties": {
+    "op": { "enum": ["ask", "count", "prove", "history", "restore"], "default": "ask" },
+    "find": { "type": "string", "description": "Collection name; must exist in the Shape." },
+    "filter": { "$ref": "#/$defs/filter" },
+    "rank": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["by", "dir"],
+          "additionalProperties": false,
+          "properties": {
+            "by": { "type": "string" },
+            "dir": { "enum": ["asc", "desc"] }
+          }
+        }
+      ]
+    },
+    "return": { "oneOf": [ { "type": "integer", "minimum": 1 }, { "const": "all" } ], "default": "all" },
+    "as_of": { "oneOf": [ { "type": "null" }, { "type": "string", "format": "date-time" } ] }
+  },
+  "$defs": {
+    "filter": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["field", "op", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "field": { "type": "string" },
+            "op": { "enum": ["eq", "ne", "lt", "lte", "gt", "gte", "contains", "within_days", "before", "after"] },
+            "value": {}
+          }
+        },
+        { "type": "object", "required": ["all"], "additionalProperties": false, "properties": { "all": { "type": "array", "items": { "$ref": "#/$defs/filter" } } } },
+        { "type": "object", "required": ["any"], "additionalProperties": false, "properties": { "any": { "type": "array", "items": { "$ref": "#/$defs/filter" } } } },
+        { "type": "object", "required": ["not"], "additionalProperties": false, "properties": { "not": { "$ref": "#/$defs/filter" } } }
+      ]
+    }
+  }
+}

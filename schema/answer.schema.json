@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://validiti.com/sqc/0.1/answer.schema.json",
+  "title": "SQC Answer",
+  "description": "What a node returns for a Query. Goes to the CALLER; a client must not forward rows/sources to the model unless the caller opts in.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["answer", "sources"],
+      "properties": {
+        "answer": { "type": "string", "description": "Human-readable statement of the result." },
+        "rows": { "type": "array", "description": "The data rows the answer is drawn from." },
+        "sources": {
+          "type": "array",
+          "description": "Citations — the records backing the answer.",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "scanned": { "type": "string" },
+            "took_ms": { "type": "number" }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["error"],
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": {
+            "code": { "enum": ["invalid_query", "unknown_field", "unsupported_op", "unauthorized"] },
+            "message": { "type": "string" }
+          }
+        }
+      }
+    }
+  ]
+}
