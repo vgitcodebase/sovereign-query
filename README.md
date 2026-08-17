@@ -71,6 +71,23 @@ so the sovereignty boundary is something you can *verify*, not just trust.
 | [`prompts/`](prompts/) | The prompt that turns a question + shape into a query |
 | [`examples/`](examples/) | A worked example you can run against a demo node |
 
+## Where this is going
+
+The same boundary — the model writes the question, your data answers it, nothing crosses —
+extends past a single query into **memory**. A node can remember every question asked and every
+cited answer returned, so an assistant built on SQC can recall *what you concluded, and the
+records it rested on*, for as long as you keep working — with that history on your node, never
+in a model's cloud.
+
+That opens a door the cloud can't: **assistants with persistent, sovereign, cited memory for the
+people and businesses whose data can't leave.** If you build assistant experiences, the intent
+here is to make *you* more valuable, not to compete with you — you own the model, the
+personality, and the product; the node is the memory and the proof underneath. Any model. Your
+brand. The data never moves.
+
+A direction, not a promise: it isn't part of `v0.1`. It's here so builders can see where the
+contract is headed — because sovereignty and memory belong together.
+
 ## Status
 
 Developer preview. The contract is `v0.1` and may change before `v1.0`. Contributions of
